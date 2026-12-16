@@ -1,0 +1,60 @@
+services:
+  worker:
+    image: part-abs-sft-codex:local
+    build:
+      context: ./codex-env
+    entrypoint: ["python3", "-m", "data_prep.sft_references", "worker"]
+    user: "${SFT_UID}:${SFT_GID}"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=512m,mode=1777"]
+    environment:
+      HOME: /tmp
+      HTTPS_PROXY: http://egress:3128
+      HTTP_PROXY: http://egress:3128
+      ALL_PROXY: http://egress:3128
+      NO_PROXY: ""
+    volumes:
+      - .:/workspace/data_prep:ro
+      - ../inference:/workspace/inference:ro
+      - ../prompts:/workspace/prompts:ro
+      - type: bind
+        source: "${SFT_SOURCE}"
+        target: /input/train
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${SFT_OUTPUT}"
+        target: /output
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${SFT_AUTH_DIR}"
+        target: /credentials
+        bind:
+          create_host_path: false
+    networks: [private]
+    depends_on:
+      egress:
+        condition: service_healthy
+  egress:
+    image: part-abs-sft-egress:local
+    build:
+      context: ./codex-env
+      dockerfile: Dockerfile.proxy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 3128), 1).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    networks: [private, public]
+networks:
+  private:
+    internal: true
+  public: {}

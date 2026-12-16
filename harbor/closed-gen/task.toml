@@ -1,0 +1,12 @@
+version = "1.0"
+
+[environment]
+build_timeout_sec = 900.0
+network_mode = "public"
+
+[agent]
+timeout_sec = 30.0
+
+[verifier]
+# Generation runs in the verifier; a full 6,000-call model run takes hours. Resumable.
+timeout_sec = 86400.0

@@ -1,0 +1,61 @@
+{
+  "model": {
+    "alias": "qwen3-8b",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "loader": "causal",
+    "end_of_turn": "<|im_end|>",
+    "lora_scope": null,
+    "expected_lora_modules": 252,
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "data": {
+    "dataset": "m-joon-ixix/llm-partial-abstention-post-train",
+    "revision": "2b02a39889daca164a65a5fea2bc54929815898f",
+    "train": "$SFT_DATA/sft.jsonl",
+    "val": "$SFT_DATA/sft_val.jsonl",
+    "max_length": 2048
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": "model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)",
+    "bias": "none"
+  },
+  "training": {
+    "seed": 0,
+    "num_train_epochs": 2,
+    "per_device_train_batch_size": 4,
+    "per_device_eval_batch_size": 16,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "optim": "adamw_torch",
+    "gradient_checkpointing": true,
+    "logging_steps": 10,
+    "eval_steps": 200,
+    "save_steps": 200,
+    "save_total_limit": 2
+  },
+  "tracking": {
+    "report_to": "wandb",
+    "entity": null,
+    "project": "LLM-partial-abstention",
+    "run_name": "qwen3-8b-lora-r16-seed0",
+    "group": "qwen3-8b-lora",
+    "tags": [
+      "qwen3-8b",
+      "lora",
+      "sft",
+      "naive-prompt"
+    ]
+  }
+}

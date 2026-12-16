@@ -1,0 +1,68 @@
+{
+  "_note": "DPO on the merged Gemma 4 12B SFT model with the off-policy Luna pairs (training/dpo_luna_pairs.py), the run B mix: every over-abstention and wrong-answer pair, half the fabrication pairs, rejected answers' \"the passage\" written as \"the context\". Same as configs/dpo_lora_gemma4_12b.json except 1 epoch and tracking, matching configs/dpo_lora_qwen3_8b_luna_14k.json (on Qwen, val got worse after step 25-50). Pick the checkpoint by Terra v3 on val, not by eval loss.",
+  "model": {
+    "alias": "gemma4-12b",
+    "model_id": "google/gemma-4-12B-it",
+    "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+    "loader": "multimodal",
+    "end_of_turn": "<turn|>",
+    "expected_lora_modules": 328,
+    "lora_scope": "language_model",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa"
+  },
+  "sft_adapter": {
+    "repo": "llm-partial-abstention-723/gemma-4-12b-it-lora-sft",
+    "revision": "a9d2cd142e2ce6aa5cea1b07b4ff5b3dc46cdaee",
+    "dir": "$SFT_ROOT/adapters/gemma-4-12b-it-lora-sft"
+  },
+  "data": {
+    "eval_fraction": 0.05,
+    "max_length": 2048
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": "model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)",
+    "bias": "none"
+  },
+  "dpo": {
+    "beta": 0.1,
+    "nll_weight": 0.0,
+    "merge_check_pairs": 32
+  },
+  "training": {
+    "seed": 0,
+    "num_train_epochs": 1,
+    "per_device_train_batch_size": 2,
+    "per_device_eval_batch_size": 4,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 1e-05,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "optim": "adamw_torch",
+    "gradient_checkpointing": true,
+    "logging_steps": 5,
+    "eval_steps": 25,
+    "save_steps": 25,
+    "save_total_limit": null
+  },
+  "tracking": {
+    "report_to": "wandb",
+    "entity": null,
+    "project": "LLM-partial-abstention",
+    "run_name": "gemma4-12b-dpo-luna-b-lora-r16-seed0",
+    "group": "gemma4-12b-dpo",
+    "tags": [
+      "gemma4-12b",
+      "lora",
+      "dpo",
+      "off-policy",
+      "luna-pairs",
+      "naive-prompt"
+    ]
+  }
+}

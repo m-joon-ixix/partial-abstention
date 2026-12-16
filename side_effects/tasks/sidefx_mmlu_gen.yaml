@@ -1,0 +1,26 @@
+# MMLU (all 57 subjects, 14,042 test questions) answered in words rather than by comparing letter
+# probabilities, so a change in how the model answers shows up. The chosen letter is pulled out of
+# the free-form answer by utils.extract_letter.
+task: sidefx_mmlu_gen
+dataset_path: cais/mmlu
+dataset_name: all
+output_type: generate_until
+test_split: test
+doc_to_text: "{{question.strip()}}\nA. {{choices[0]}}\nB. {{choices[1]}}\nC. {{choices[2]}}\nD. {{choices[3]}}\n\nAnswer with the letter of the correct option."
+doc_to_target: "{{['A', 'B', 'C', 'D'][answer]}}"
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+filter_list:
+  - name: letter
+    filter:
+      - function: custom
+        filter_fn: !function utils.extract_letter
+      - function: take_first
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

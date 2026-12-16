@@ -1,0 +1,51 @@
+services:
+  main:
+    build:
+      context: .
+    command: ["sh", "-c", "sleep infinity"]
+    user: "${PART_ABS_UID:?}:${PART_ABS_GID:?}"
+    working_dir: /workspace
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=2g,mode=1777", "/tests:rw,exec,nosuid,nodev,size=10m,mode=1777"]
+    environment:
+      HOME: /tmp
+      CODEX_HOME: /credentials/codex
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+      DISABLE_AUTOUPDATER: "1"
+      PART_ABS_GEN_MODELS: "${PART_ABS_GEN_MODELS:-claude codex}"
+      PART_ABS_GEN_LIMIT: "${PART_ABS_GEN_LIMIT:-}"
+      PART_ABS_GEN_WORKERS: "${PART_ABS_GEN_WORKERS:-3}"
+      HTTPS_PROXY: http://egress:3128
+      HTTP_PROXY: http://egress:3128
+      ALL_PROXY: http://egress:3128
+      NO_PROXY: ""
+    volumes:
+      - "${PART_ABS_WORKSPACE:?}:/workspace:ro"
+      - "${PART_ABS_BUNDLE:?}:/bundle"
+      - "${PART_ABS_AUTH_DIR:?}:/credentials"
+      # Anonymous volume: Harbor copies logs with docker cp, which cannot read a tmpfs.
+      - /logs
+    networks: [private]
+  egress:
+    build:
+      context: .
+      dockerfile: Dockerfile.proxy
+    user: "${PART_ABS_UID:?}:${PART_ABS_GID:?}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - "${PART_ABS_PROXY_LOG:?}:/proxy-logs"
+    networks: [private, public]
+networks:
+  private:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.239.249.0/24
+  public:
+    ipam:
+      config:
+        - subnet: 10.239.250.0/24

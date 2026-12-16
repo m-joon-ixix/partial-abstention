@@ -1,0 +1,11 @@
+Answer the question using only the information in the provided context.
+
+Context:
+<context>
+{context}
+</context>
+
+Question:
+{question}
+
+Answer:

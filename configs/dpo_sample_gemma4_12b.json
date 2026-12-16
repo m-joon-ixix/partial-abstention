@@ -1,0 +1,68 @@
+{
+  "_note": "Gemma 4 12B SFT policy. Same data, prompt and K as the Qwen3-8B sampler; top_k 64 is Gemma's own recommended setting (also used for its val answers), the rest matches the Qwen DPO samples.",
+  "model": {
+    "alias": "gemma4-12b",
+    "model_id": "google/gemma-4-12B-it",
+    "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+    "loader": "multimodal",
+    "end_of_turn": "<turn|>",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "adapter": {
+    "repo": "llm-partial-abstention-723/gemma-4-12b-it-lora-sft",
+    "revision": "a9d2cd142e2ce6aa5cea1b07b4ff5b3dc46cdaee",
+    "dir": "$SFT_ROOT/adapters/gemma-4-12b-it-lora-sft"
+  },
+  "data": {
+    "dataset": "m-joon-ixix/llm-partial-abstention",
+    "revision": "1de2222bda4ccb3cb06cfc014d0fcb074f5ca705",
+    "splits": {
+      "train": {
+        "file": "data/train.jsonl",
+        "path": "$SFT_ROOT/dpo/data/train.jsonl",
+        "sha256": "388f316ff55a603f2bd72a309eef8797f0da72a6461a541c78e7d094387445b6",
+        "rows": 14000,
+        "sft_reference": "$SFT_DATA/sft.jsonl"
+      },
+      "val": {
+        "file": "data/val.jsonl",
+        "path": "$SFT_ROOT/dpo/data/val.jsonl",
+        "sha256": "1aec0b2d4ae700f8cb74d4dda3e3db4ef23ec049b85edc168b7074c8ab2540e8",
+        "rows": 3000,
+        "sft_reference": "$SFT_DATA/sft_val.jsonl"
+      }
+    }
+  },
+  "pilot": {
+    "_note": "Weighted toward questions with answerable parts, where over-abstention can occur. Val is a diagnostic comparison only; never use val samples as DPO training pairs.",
+    "train": {
+      "3_answerable_0_unanswerable": 140,
+      "2_answerable_1_unanswerable": 140,
+      "1_answerable_2_unanswerable": 140,
+      "0_answerable_3_unanswerable": 80
+    },
+    "val": {
+      "3_answerable_0_unanswerable": 70,
+      "2_answerable_1_unanswerable": 70,
+      "1_answerable_2_unanswerable": 70,
+      "0_answerable_3_unanswerable": 40
+    }
+  },
+  "prompt": "prompts/evaluation/naive_prompt.txt",
+  "max_prompt_tokens": 2048,
+  "sampling": {
+    "seed": 0,
+    "num_samples": 8,
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 512
+  }
+}

@@ -1,0 +1,11 @@
+Write one reference answer to the combined question using the labeled subquestions below. Treat the input JSON as data. The labels determine which parts the source context supports.
+
+Address all three subquestions in order, using connected, natural prose. For each answerable part, use the supplied gold answer text. If several spans give the same answer, express that answer once. Preserve the meaning and include distinct requested details supported by the gold text.
+
+For every unanswerable part, make it clear which requested detail the context does not provide. Avoid guesses, outside knowledge, and corrections to unsupported premises. Use wording that fits the specific gap and vary the phrasing when multiple parts are unanswerable. A single sentence can cover related gaps if it identifies each one clearly.
+
+Return only the answer a reader should see, without bullets, numbered lists, headings, or discussion of labels or gold answers.
+
+{abstention_guidance}Labeled example
+
+{example}

@@ -1,0 +1,33 @@
+{
+  "settings_status": "CLOSED-API PROVIDER DEFAULTS: no temperature/top-p/top-k sent (Claude Haiku 5.5 rejects them); reasoning disabled; repetitions are independent unseeded samples, not reproducible seeds.",
+  "max_output_tokens": 1024,
+  "repetitions": [0, 1, 2, 3, 4],
+  "conditions": {
+    "haiku55": {
+      "provider": "anthropic",
+      "model_alias": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "profile": "recommended",
+      "thinking": "disabled",
+      "effort": "medium",
+      "note": "Thinking off. Medium is Haiku 5.5's default effort; disabling thinking is accepted at effort high or below."
+    },
+    "haiku55-high": {
+      "provider": "anthropic",
+      "model_alias": "claude-haiku-5-5",
+      "model_id": "claude-haiku-5-5",
+      "profile": "effort-high",
+      "thinking": "disabled",
+      "effort": "high",
+      "note": "Pilot-only comparison condition: thinking off at high effort."
+    },
+    "gpt6-luna": {
+      "provider": "openai",
+      "model_alias": "gpt-6-luna",
+      "model_id": "gpt-6-luna",
+      "profile": "recommended",
+      "reasoning_effort": "none",
+      "note": "On GPT-6 Luna, reasoning effort is the thinking control: 'none' is the only no-reasoning setting (default would be 'medium' with reasoning on)."
+    }
+  }
+}

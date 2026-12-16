@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Project: data, run outputs, model weights and credentials stay out of Git.
+# No data is tracked.
+data/
+runs/
+outputs/
+models/
+runtime/
+results/
+cache/
+*.lock
+*.jsonl.partial
+*.jsonl.tmp
+configs/secret.yml
+auth.json
+.credentials.json
+.DS_Store

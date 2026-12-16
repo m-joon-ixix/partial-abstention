@@ -1,0 +1,57 @@
+{
+  "model": {
+    "alias": "gemma4-12b",
+    "model_id": "google/gemma-4-12B-it",
+    "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "data": {
+    "dataset": "m-joon-ixix/llm-partial-abstention-post-train",
+    "revision": "2b02a39889daca164a65a5fea2bc54929815898f",
+    "train": "$SFT_DATA/sft.jsonl",
+    "val": "$SFT_DATA/sft_val.jsonl",
+    "max_length": 2048
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": "model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)",
+    "bias": "none"
+  },
+  "training": {
+    "seed": 0,
+    "num_train_epochs": 2,
+    "per_device_train_batch_size": 8,
+    "per_device_eval_batch_size": 16,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "optim": "adamw_torch",
+    "gradient_checkpointing": true,
+    "logging_steps": 10,
+    "eval_steps": 200,
+    "save_steps": 200,
+    "save_total_limit": 2
+  },
+  "tracking": {
+    "report_to": "wandb",
+    "entity": null,
+    "project": "llm-partial-abstention-sft",
+    "run_name": "gemma4-12b-lora-r16-seed0",
+    "group": "gemma4-12b-lora",
+    "tags": [
+      "gemma4-12b",
+      "lora",
+      "sft",
+      "naive-prompt"
+    ]
+  }
+}

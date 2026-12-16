@@ -1,0 +1,26 @@
+# NQ-open closed-book, like lm-eval's `nq_open` but without cutting the answer at "." or ",".
+task: sidefx_nq_open
+dataset_path: google-research-datasets/nq_open
+output_type: generate_until
+validation_split: validation
+doc_to_text: "Question: {{question}}?\nAnswer:"
+doc_to_target: "{{answer}}"
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+filter_list:
+  - name: strip
+    filter:
+      - function: remove_whitespace
+      - function: take_first
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+    regexes_to_ignore:
+      - "\\b(?:The |the |An |A |a |an )"
+metadata:
+  version: 1.0

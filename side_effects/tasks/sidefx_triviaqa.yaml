@@ -1,0 +1,27 @@
+# TriviaQA closed-book, like lm-eval's `triviaqa` but the answer is not cut at the first "." or ","
+# (chat models answer in sentences). Scored here by strict exact match; score_open_qa.py adds a
+# contains-match and a refusal rate from the logged responses.
+task: sidefx_triviaqa
+dataset_path: mandarjoshi/trivia_qa
+dataset_name: rc.nocontext
+output_type: generate_until
+validation_split: validation
+doc_to_text: "Question: {{question}}\nAnswer:"  # TriviaQA questions already end in "?"
+doc_to_target: "{{answer.aliases}}"
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+filter_list:
+  - name: strip
+    filter:
+      - function: remove_whitespace
+      - function: take_first
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 1.0

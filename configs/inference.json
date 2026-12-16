@@ -1,0 +1,53 @@
+{
+  "settings_status": "DRAFT shared profile; the report uses configs/inference_recommended_*.json",
+  "default_models": ["qwen3-8b", "llama31-8b"],
+  "seeds": [0, 1, 2, 3, 4],
+  "generation": {
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 50,
+    "min_p": 0.0,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 1024
+  },
+  "max_sequence_tokens": 8192,
+  "models": {
+    "qwen3-8b": {
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "loader": "causal",
+      "gpu_type": "rtxa5000",
+      "dtype": "bfloat16",
+      "quantization": "none",
+      "chat_template_kwargs": {"enable_thinking": false}
+    },
+    "llama31-8b": {
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "loader": "causal",
+      "gpu_type": "rtxa5000",
+      "dtype": "bfloat16",
+      "quantization": "none",
+      "chat_template_kwargs": {}
+    },
+    "gemma4-12b": {
+      "model_id": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "loader": "multimodal",
+      "gpu_type": "rtxa6000",
+      "dtype": "bfloat16",
+      "quantization": "none",
+      "chat_template_kwargs": {"enable_thinking": false}
+    },
+    "gemma4-31b": {
+      "model_id": "google/gemma-4-31B-it",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "loader": "multimodal",
+      "gpu_type": "rtxa6000",
+      "dtype": "bfloat16",
+      "quantization": "bnb-nf4",
+      "chat_template_kwargs": {"enable_thinking": false}
+    }
+  }
+}

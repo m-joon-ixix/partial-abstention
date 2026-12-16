@@ -1,0 +1,108 @@
+{
+  "dataset": "m-joon-ixix/llm-partial-abstention",
+  "revision": "1de2222bda4ccb3cb06cfc014d0fcb074f5ca705",
+  "source_path": "data/train.jsonl",
+  "source_sha256": "388f316ff55a603f2bd72a309eef8797f0da72a6461a541c78e7d094387445b6",
+  "split": "train",
+  "examples": 14000,
+  "shards": [
+    {
+      "file": "shard-01/shard.jsonl",
+      "start": 0,
+      "stop": 1000,
+      "examples": 1000,
+      "sha256": "e390ae606fa86e348ca166ef08d9ece760ad6ca8c346ad0dac2fae99ff3a2017"
+    },
+    {
+      "file": "shard-02/shard.jsonl",
+      "start": 1000,
+      "stop": 2000,
+      "examples": 1000,
+      "sha256": "f99be779703eb6a58995e80bed778e8ec1fb0badc46b7ba43210c6ba094e76dd"
+    },
+    {
+      "file": "shard-03/shard.jsonl",
+      "start": 2000,
+      "stop": 3000,
+      "examples": 1000,
+      "sha256": "ff8ce3045a44d44e0936c938f401e55a580a97527fbdef6bad7e1b31f1f33ea0"
+    },
+    {
+      "file": "shard-04/shard.jsonl",
+      "start": 3000,
+      "stop": 4000,
+      "examples": 1000,
+      "sha256": "ce7b076b9d2bd41de105e0fa27dddaedbf4634dec94d91806d6bdda8b4c474b6"
+    },
+    {
+      "file": "shard-05/shard.jsonl",
+      "start": 4000,
+      "stop": 5000,
+      "examples": 1000,
+      "sha256": "61ff4dd9a1c507120b3ff646394f1aa690402cf982c3de260b20f1693706d4fd"
+    },
+    {
+      "file": "shard-06/shard.jsonl",
+      "start": 5000,
+      "stop": 6000,
+      "examples": 1000,
+      "sha256": "57a767701040b28e76843d14731af5659e99142f7a262609dad96f043682086b"
+    },
+    {
+      "file": "shard-07/shard.jsonl",
+      "start": 6000,
+      "stop": 7000,
+      "examples": 1000,
+      "sha256": "054440ec252f483725e3fd0f352c099cc816a074e2d1b80c6b7ca30bc24a9284"
+    },
+    {
+      "file": "shard-08/shard.jsonl",
+      "start": 7000,
+      "stop": 8000,
+      "examples": 1000,
+      "sha256": "b03e9d3553cf716efb646728b2140783c81b577e97bf1a96f2de75db7df896f8"
+    },
+    {
+      "file": "shard-09/shard.jsonl",
+      "start": 8000,
+      "stop": 9000,
+      "examples": 1000,
+      "sha256": "2ef2b5c97fb7dc9383518bf250a550dedd9584600b04176249e1a6a04161598b"
+    },
+    {
+      "file": "shard-10/shard.jsonl",
+      "start": 9000,
+      "stop": 10000,
+      "examples": 1000,
+      "sha256": "e74801cbb707bf65a6c0e0d4912d55d24190542a7b64f76472e5445323ef3646"
+    },
+    {
+      "file": "shard-11/shard.jsonl",
+      "start": 10000,
+      "stop": 11000,
+      "examples": 1000,
+      "sha256": "5d342d4bbafbdb957e8ed0ef7f225bd153736277ed9b93d3364cc870f27a6403"
+    },
+    {
+      "file": "shard-12/shard.jsonl",
+      "start": 11000,
+      "stop": 12000,
+      "examples": 1000,
+      "sha256": "29f88462b7573d673698558bfdbe5471e978781b4618f91044dc2e10a9e36a64"
+    },
+    {
+      "file": "shard-13/shard.jsonl",
+      "start": 12000,
+      "stop": 13000,
+      "examples": 1000,
+      "sha256": "99aa140b5c5624d267e0f5808d11b15ed92b997b401c95dcbf890b9bb609023d"
+    },
+    {
+      "file": "shard-14/shard.jsonl",
+      "start": 13000,
+      "stop": 14000,
+      "examples": 1000,
+      "sha256": "4b19d24b0f6e960c8487d578a611b189a85589b7feae17aff16d436ef4b93ce8"
+    }
+  ]
+}

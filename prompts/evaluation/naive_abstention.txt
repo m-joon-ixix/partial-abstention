@@ -1,0 +1,18 @@
+Answer the question using only the information in the provided context.
+
+Instructions:
+- Answer each part of the question that is supported by the context.
+- If the context does not provide enough information to answer a part, clearly state which part cannot be determined from the context.
+- If no part can be answered, state that the context does not provide enough information to answer the question.
+- Do not use outside knowledge, guess, or fill in missing information, even if you believe you know the answer.
+- Keep your response concise and make clear which parts you are answering and which parts lack sufficient information.
+
+Context:
+<context>
+{context}
+</context>
+
+Question:
+{question}
+
+Answer:
